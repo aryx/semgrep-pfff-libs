@@ -416,7 +416,9 @@ let of_file file =
   | "r" -> PL R
   | "ex" -> PL Elixir
   | _ when UFile.is_executable file -> Binary e
-  | _ when b = "Makefile" || b = "mkfile" || b = "Imakefile" -> Config Makefile
+  (* claude: Buildfile is tiny-build's (see ~/ix/tiny/TinyBuildSystem.ml) *)
+  | _ when b = "Makefile" || b = "mkfile" || b = "Imakefile" || b = "Buildfile"
+    -> Config Makefile
   | _ when b = "Dockerfile" -> Config Dockerfile
   | _ when b = "dune" -> Config Sexp
   | _ when b = "README" -> Text "txt"
